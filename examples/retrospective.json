@@ -1,0 +1,64 @@
+{
+  "as_of": "2026-04-10T12:00:00Z",
+  "events": [
+    {
+      "id": "cutover",
+      "closes_at": "2026-04-08T12:00:00Z",
+      "outcome": {
+        "known_at": "2026-04-09T12:00:00Z",
+        "value": 0
+      }
+    },
+    {
+      "id": "queue_clear",
+      "closes_at": "2026-04-09T12:00:00Z",
+      "outcome": {
+        "known_at": "2026-04-08T12:00:00Z",
+        "value": 1
+      }
+    },
+    {
+      "id": "audit",
+      "closes_at": "2026-04-10T12:00:00Z",
+      "outcome": {
+        "known_at": "2026-04-10T12:00:00Z",
+        "value": 1
+      }
+    },
+    {
+      "id": "training",
+      "closes_at": "2026-04-16T12:00:00Z",
+      "outcome": {
+        "known_at": "2026-04-18T12:00:00Z",
+        "value": 1
+      }
+    }
+  ],
+  "forecasts": [
+    {
+      "event": "cutover",
+      "issued_at": "2026-04-02T12:00:00Z",
+      "probability_bps": 6000
+    },
+    {
+      "event": "cutover",
+      "issued_at": "2026-04-08T12:00:00Z",
+      "probability_bps": 9000
+    },
+    {
+      "event": "queue_clear",
+      "issued_at": "2026-04-07T12:00:00Z",
+      "probability_bps": 8000
+    },
+    {
+      "event": "audit",
+      "issued_at": "2026-04-10T12:00:00Z",
+      "probability_bps": 8000
+    },
+    {
+      "event": "training",
+      "issued_at": "2026-04-11T12:00:00Z",
+      "probability_bps": 9500
+    }
+  ]
+}

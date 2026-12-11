@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "forecast-ledger-audit output",
+  "type": "object",
+  "properties": {
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "closes_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "probability_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "status": {
+            "enum": [
+              "early_outcome",
+              "no_eligible_forecast",
+              "pending_close",
+              "pending_outcome",
+              "scored"
+            ]
+          },
+          "known_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "outcome": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "squared_error_numerator": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "event",
+          "closes_at",
+          "status"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "scored"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "issued_at",
+                "probability_bps",
+                "known_at",
+                "outcome",
+                "squared_error_numerator"
+              ]
+            }
+          }
+        ]
+      },
+      "maxItems": 1000
+    },
+    "excluded_forecasts": {
+      "type": "object",
+      "properties": {
+        "after_cutoff": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at_or_after_close": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "superseded": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "scored_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "brier": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "denominator": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "calibration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "decile": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "probability_sum_bps": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "positives": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "decile",
+          "count",
+          "probability_sum_bps",
+          "positives"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "input_sha256",
+    "as_of",
+    "events",
+    "excluded_forecasts",
+    "scored_count",
+    "brier",
+    "calibration"
+  ],
+  "additionalProperties": false
+}
